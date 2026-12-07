@@ -1,0 +1,54 @@
+{
+  "title": "Complete Dimensional Classification of Least Numerical Range Rearrangements for Weighted Cyclic Shifts (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib settling the dimensional classification of least numerical range rearrangements for weighted cyclic shifts (posed by Chien, Kirkland, Li, and Nakazato, Linear Algebra and its Applications 678 (2023), 268-294, Section 7; arXiv:2304.06050). Directly over Mathlib's EuclideanSpace C (Fin n) and the true numerical range W(A) = {x^* A x | ||x||_2 = 1}, we prove that every nonnegative weight vector w : Fin n -> R admits a least numerical range rearrangement if and only if n <= 5; that for every n <= 5 every real weight vector admits a least rearrangement (independently recovering Chien-Kirkland-Li-Nakazato 2023 Theorems 4.4 and 5.3 uniformly for all real weights); and that for every n >= 6 and every r > 0, there is a nonempty open set of strictly positive weight vectors (containing pairwise distinct positive rational weight vectors) within l_infinity-distance r of the constant vector 1 admitting no least rearrangement (extending Marionnet's numerical n = 6 failure observation in LAA 737 (2026), Remark 4.1 uniformly to all orders n >= 6). All proofs are verified by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "numerical range",
+    "weighted cyclic shift",
+    "Toeplitz-Hausdorff theorem",
+    "Fourier perturbation",
+    "dihedral group",
+    "matrix analysis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.laa.2023.08.024",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2304.06050",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.laa.2026.02.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2512.17399",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.laa.2023.11.017",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.21280",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

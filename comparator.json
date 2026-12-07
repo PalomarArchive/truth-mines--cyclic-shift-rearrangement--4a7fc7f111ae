@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclicShiftRearrangement.forall_nonneg_hasLeastRearrangement_iff",
+    "CyclicShiftRearrangement.hasLeastRearrangement_of_le_five",
+    "CyclicShiftRearrangement.exists_open_counterexample_set",
+    "CyclicShiftRearrangement.exists_distinct_positive_rational_counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

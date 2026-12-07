@@ -1,0 +1,240 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Complete Dimensional Classification of Least Numerical Range Rearrangements for Weighted Cyclic
+    Shifts
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib settling the dimensional classification of
+    least numerical range rearrangements for weighted cyclic shifts posed by Mao-Ting Chien, Steve
+    Kirkland, Chi-Kwong Li, and Hiroshi Nakazato ("Numerical ranges of cyclic shift matrices",
+    Linear Algebra and its Applications 678 (2023), 268-294, Section 7; arXiv:2304.06050). Directly
+    over Mathlib's EuclideanSpace C (Fin n) and the true numerical range W(A) = {x^* A x | ||x||_2
+    = 1} (with no proxy), we prove four headline theorems: (1) every nonnegative weight vector
+    w : Fin n -> R admits a least numerical range rearrangement (some permutation sigma with
+    W(S(w o sigma)) subseteq W(S(w o tau)) for all tau) if and only if n <= 5
+    (forall_nonneg_hasLeastRearrangement_iff); (2) for every n <= 5 and every real weight vector
+    w : Fin n -> R, S(w) admits a least rearrangement (hasLeastRearrangement_of_le_five),
+    independently recovering Theorems 4.4 and 5.3 of Chien-Kirkland-Li-Nakazato (2023) uniformly
+    for all real weights via the degree-2 cyclic matching polynomial M_2(w); (3) for every n >= 6
+    and every r > 0, there is a nonempty open set B of strictly positive weight vectors within
+    l_infinity-distance r of the constant vector 1 admitting no least rearrangement
+    (exists_open_counterexample_set); and (4) for every n >= 6 and every r > 0, there is an
+    injective positive rational weight vector q : Fin n -> Q within l_infinity-distance r of 1
+    admitting no least rearrangement (exists_distinct_positive_rational_counterexample). Existence
+    for n = 4, 5 is attributed to Chien, Kirkland, Li, and Nakazato (2023, Theorems 4.4 and 5.3),
+    and the numerical n = 6 failure observation is attributed to Simon Marionnet (Linear Algebra
+    and its Applications 737 (2026), 55-79, Remark 4.1; arXiv:2512.17399). The contribution
+    formalized here is the uniform all-order proof for every n >= 6 (via first- and second-order
+    Fourier perturbations of the doubled Hermitian part, the exact dihedral stabilizer of the
+    first-harmonic kernel, mode-2/mode-3 separation under an adjacent transposition, finite
+    subspace avoidance, and Lipschitz stability) together with the unified dimensional
+    classification. Gau's greatest numerical range theorem (Linear Algebra and its Applications
+    682 (2024), 295-308, Theorem 2.1) and higher-order numerical-radius minimizer classifications
+    are separate problems and are not formalized here. All formal Lean proofs in Solution.lean and
+    CyclicShiftRearrangement/ are checked by the Lean 4.35.0 kernel with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.FA
+    - math.SP
+  msc2020:
+    - 15A60
+    - 47A12
+    - 47B37
+    - 15A42
+    - 47A55
+sources:
+  - title: "Numerical ranges of cyclic shift matrices"
+    type: paper
+    id: "doi:10.1016/j.laa.2023.08.024"
+    location: >-
+      Linear Algebra and its Applications 678 (2023), 268-294; Section 7, Theorems 4.4 and 5.3,
+      Remark 7.2
+    authors:
+      - Mao-Ting Chien
+      - Steve Kirkland
+      - Chi-Kwong Li
+      - Hiroshi Nakazato
+    relationship: independently-proves
+    note: >-
+      Also available as arXiv:2304.06050. Poses in Section 7 whether every multiset of nonnegative
+      weights admits a least numerical range rearrangement, and establishes existence in orders
+      n = 4 and n = 5 (Theorems 4.4 and 5.3). CyclicShiftRearrangement/LowDimensions.lean
+      independently proves existence for all n <= 5 (hasLeastRearrangement_of_le_five, uniformly
+      for all real weights including zero and repeated weights) via the exact characteristic
+      polynomial of the doubled Hermitian part and maximization of the degree-2 cyclic matching
+      sum M_2(w o sigma). Separate contribution of this formalization: a self-contained Lean 4.35.0
+      proof of exists_open_counterexample_set, exists_distinct_positive_rational_counterexample,
+      and the unified dimensional classification forall_nonneg_hasLeastRearrangement_iff across all
+      orders n >= 6 (via first- and second-order Fourier perturbations, the exact dihedral
+      stabilizer of the first-harmonic kernel, mode-2/mode-3 separation, finite subspace avoidance,
+      and Lipschitz stability), attributing the numerical n = 6 failure observation to Marionnet
+      (2026, Remark 4.1). Dated prior-art searches on 2026-12-04 and 2026-12-07 (recorded in
+      review.notes) identified no prior proof or formalization of the uniform all-order n >= 6
+      open-set / distinct-rational theorem; mathematical priority and novelty outside the searched
+      venues and unindexed literature are unknown.
+  - title: "Minimizing numerical radius of weighted cyclic matrices under permutation of the weights"
+    type: paper
+    id: "doi:10.1016/j.laa.2026.02.007"
+    location: >-
+      Linear Algebra and its Applications 737 (2026), 55-79; Theorems 3.1 and 3.2, Remark 4.1
+    authors:
+      - Simon Marionnet
+    relationship: background
+    note: >-
+      Also available as arXiv:2512.17399. Classifies the five dihedral classes that can minimize
+      the numerical radius for six strictly increasing weights (Theorem 3.2), shows each range in
+      order 6 contains at least one of those five candidates (Theorem 3.1), and identifies the
+      failure of least numerical range existence in dimension n = 6 via a numerical example in
+      Remark 4.1. We attribute the n = 6 failure observation to Marionnet (Remark 4.1); our
+      formalization establishes uniform nonexistence with nonempty open sets and pairwise distinct
+      positive rational counterexamples arbitrarily close to 1 for every n >= 6.
+  - title: "Proof of a conjecture on numerical ranges of weighted cyclic matrices"
+    type: paper
+    id: "doi:10.1016/j.laa.2023.11.017"
+    location: "Linear Algebra and its Applications 682 (2024), 295-308; Theorem 2.1"
+    authors:
+      - Hwa-Long Gau
+    relationship: background
+    note: >-
+      Proves existence of a greatest numerical range rearrangement in every dimension (Theorem 2.1).
+      That extremum problem is distinct from least-range existence (a multiset can have a greatest
+      rearrangement while admitting no least rearrangement) and is not formalized here.
+  - title: "Numerical range of finite perturbations of a 2-periodic weighted shift"
+    type: other
+    id: "doi:10.48550/arXiv.2611.21280"
+    location: "arXiv:2611.21280"
+    authors:
+      - Simon Marionnet
+    relationship: background
+    note: >-
+      arXiv preprint studying essential numerical ranges of infinite two-periodic weighted shifts
+      under finite perturbations; distinct from finite-dimensional cyclic shift rearrangements.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all four headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero decide +kernel. Also includes a self-contained Lean 4 proof of the
+    Toeplitz-Hausdorff convexity theorem for complex matrices (convex_numericalRange in
+    CyclicShiftRearrangement/NumericalRange.lean) and the exact dihedral stabilizer theorem for the
+    first-harmonic kernel (preserves_fourierKernel_iff_isDihedral in
+    CyclicShiftRearrangement/DihedralStabilizer.lean). Gau's greatest numerical range theorem
+    (2024, Theorem 2.1) and higher-order numerical-radius minimizer classifications are separate
+    problems and are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical proof development (matching-polynomial proof for n <= 5, Fourier
+        perturbation expansions at theta = pi/n and theta = 0, exact dihedral stabilizer of the
+        first-harmonic kernel, mode-2/mode-3 separation, and Lipschitz open-set transfer), Lean
+        4.35.0 formalization over Mathlib, and standalone module-system packaging under human
+        supervision by Toru Tanaka. Separate automated scripts and agent checks performed dated
+        prior-art searches, citation resolution checks, statement-fidelity inspection, and
+        repository hygiene audits.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the uniform n >= 6 perturbation argument,
+    writing the self-contained Lean 4.35.0 formalization over Mathlib, and packaging this
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Lean's kernel
+    (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean proofs, checking
+    that the four theorem declarations in Solution.lean match the types in Challenge.lean using
+    only the three permitted standard axioms (propext, Classical.choice, Quot.sound) with zero
+    sorry and zero native_decide. Prior-art searches, citation resolution, and statement-fidelity
+    checks are separate automated and external checks that are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's Matrix, EuclideanSpace C
+    (Fin n), inner, Norm, Equiv.Perm, and TopologicalSpace (Fin n -> R). Four formalization
+    conventions deserve explicit disclosure:
+    (1) Matrix orientation and indexing: weightedCyclicShift w uses 0-indexed coordinates Fin n
+    with superdiagonal/wrap-around entries S(w)_{i, (i+1) mod n} = w_i (and zeros elsewhere). This
+    has the exact same numerical range as the transpose (subdiagonal) cyclic shift because
+    W(A^T) = W(A) via complex conjugation of unit test vectors.
+    (2) Inner product convention: Mathlib's @inner C _ _ x (matApply A x) on EuclideanSpace C
+    (Fin n) is conjugate-linear in the first argument and linear in the second, giving
+    sum_i conj(x_i) * (A x)_i = x^* A x, matching the standard numerical range W(A).
+    (3) Degenerate order n = 0 and all-real positive half: in forall_nonneg_hasLeastRearrangement_iff,
+    n ranges over all natural numbers (including n = 0, where EuclideanSpace C (Fin 0) has no unit
+    vector so W(A) = empty and HasLeastRearrangement holds vacuously, consistent with 0 <= 5;
+    Chien-Kirkland-Li-Nakazato consider positive matrix orders n >= 1). Moreover,
+    hasLeastRearrangement_of_le_five proves existence for every real weight vector w : Fin n -> R
+    (strictly stronger than nonnegative weights, and covering zero or repeated weights without
+    continuity limits).
+    (4) Topology on Fin n -> R: IsOpen B in exists_open_counterexample_set refers to Mathlib's
+    standard product topology on Fin n -> R, which coincides with the l_infinity / Euclidean
+    topology on R^n.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Separate automated statement-fidelity, prior-art search, citation, and repository hygiene checks (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification applies only to the
+    formal Lean proofs: Lean 4.35.0 checks all modules in CyclicShiftRearrangement/ and
+    Solution.lean, and Palomar Comparator checks the four theorem declarations listed in
+    comparator.json against Challenge.lean under the permitted standard axioms. Separately,
+    automated external checks inspected statement fidelity, citation resolution, and prior
+    literature; those checks are not verified by Lean's kernel. Dated prior-art searches:
+    (a) 2026-12-04 automated searches across 10 public venues (arXiv, OpenAlex, Hexagon Math,
+    Zenodo, Palomar Registry, GitHub repositories, GitHub code, GitHub issues/PRs,
+    lefttosolve2/open-math-agents, and upstream PRs/issues) using queries covering "numerical
+    ranges of cyclic shift matrices", "minimizing numerical radius", "2512.17399", "least
+    rearrangement", "cyclic shift matrices", "weighted cyclic matrix minimization", "numerical
+    range rearrangements", and "cyclic shifts perturbation" retrieved Chien-Kirkland-Li-Nakazato
+    (2023, arXiv:2304.06050) and Marionnet (2026, arXiv:2512.17399) along with unrelated matches;
+    (b) 2026-12-07 targeted re-check of arXiv API, Palomar Registry API, Crossref, and DataCite
+    confirmed only arXiv:2304.06050 and arXiv:2512.17399 for weighted cyclic shift numerical
+    range/radius minimization, 0 Palomar entries for weighted cyclic shifts, and live bibliographic
+    metadata for all cited DOIs/preprints. Coverage limits apply: unindexed or paywalled journals,
+    MathSciNet, zbMATH, Google Scholar, and manuscripts using different terminology were not
+    exhaustively searched, so mathematical priority and novelty outside the searched venues and
+    literature are unknown.
+alignment:
+  namespace: CyclicShiftRearrangement
+  statements:
+    - source: "Complete dimensional classification: every nonnegative weight vector admits a least numerical range rearrangement iff n <= 5 (Chien-Kirkland-Li-Nakazato 2023, Section 7)"
+      lean: "CyclicShiftRearrangement.forall_nonneg_hasLeastRearrangement_iff"
+      module: Challenge
+      status: proved
+      note: >-
+        Combines hasLeastRearrangement_of_le_five with exists_nonneg_counterexample_of_six_le
+        (derived from exists_distinct_positive_rational_counterexample).
+    - source: "Positive half (n <= 5): every real weight vector admits a least numerical range rearrangement"
+      lean: "CyclicShiftRearrangement.hasLeastRearrangement_of_le_five"
+      module: Challenge
+      status: proved
+      note: >-
+        Independently recovers Chien-Kirkland-Li-Nakazato (2023) Theorems 4.4 and 5.3 uniformly
+        for all real weights via the degree-2 cyclic matching polynomial M_2(w), plus n <= 3 via
+        dihedral invariance (and n = 0 vacuously).
+    - source: "Uniform open sets of positive counterexamples arbitrarily close to 1 for all n >= 6"
+      lean: "CyclicShiftRearrangement.exists_open_counterexample_set"
+      module: Challenge
+      status: proved
+      note: >-
+        Proved uniformly for all n >= 6 via first-order (theta = pi/n) and second-order
+        (theta = 0) Fourier perturbations of H_theta(1 + epsilon c), the exact dihedral stabilizer
+        of the first-harmonic kernel, mode-2/mode-3 separation under swap (0, 1), finite subspace
+        avoidance, and uniform Lipschitz stability.
+    - source: "Pairwise distinct positive rational counterexamples arbitrarily close to 1 for all n >= 6"
+      lean: "CyclicShiftRearrangement.exists_distinct_positive_rational_counterexample"
+      module: Challenge
+      status: proved
+      note: >-
+        Follows from exists_open_counterexample_set by constructing an injective rational vector in
+        any nonempty open subset of R^n.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
